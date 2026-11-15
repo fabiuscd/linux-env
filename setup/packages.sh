@@ -81,6 +81,7 @@ system_service_packages() {
         gvfs-backends \
         gvfs-fuse \
         udisks2 \
+        udiskie \
         cups \
         lm-sensors \
         openssh-server

@@ -60,6 +60,22 @@ EOF
 sudo systemctl restart systemd-logind
 success_msg "Power button action disabled"
 
+# Activate disks mounting automatically
+header_msg "Enable auto mounting disks policy"
+sudo mkdir -p /etc/polkit-1/rules.d
+sudo tee /etc/polkit-1/rules.d/50-udisks-mount.rules >/dev/null <<EOF
+polkit.addRule(function(action, subject) {
+    if (
+        action.id == "org.freedesktop.udisks2.filesystem-mount-system" &&
+        subject.isInGroup("sudo")
+    ) {
+        return polkit.Result.YES;
+    }
+});
+EOF
+sudo systemctl restart polkit
+success_msg "Auto mounting disks enabled"
+
 # Configure network interface to NetworkManager
 header_msg "Setting up the netplan for network interface"
 normal_msg "Cleaning up old Netplan configuration"
