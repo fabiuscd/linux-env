@@ -20,7 +20,9 @@ neovim() {
 
 tmux_plugin_manager() {
     header_msg "Installing $1"
-    git clone https://github.com/tmux-plugins/tpm $ROOT_DIR/dotfiles/.config/tmux/plugins/tpm
+    local tmux_tpm="$ROOT_DIR/dotfiles/.config/tmux/plugins/tpm"
+    sudo rm -rf "$tmux_tpm"
+    git clone https://github.com/tmux-plugins/tpm "$tmux_tpm"
 }
 
 treesitter_cli() {
@@ -29,7 +31,6 @@ treesitter_cli() {
     unzip /tmp/tree-sitter.tar.gz -d $HOME/.local/bin
     sudo rm -rf /tmp/tree-sitter.tar.gz
 }
-
 
 discord() {
     header_msg "Installing $1"
@@ -49,6 +50,7 @@ ueberzugpp() {
     header_msg "Installing $1"
     sudo apt install -y $ROOT_DIR/setup/deb_packages/ueberzugpp_2.9.10_amd64.deb
 }
+
 printer() {
     header_msg "Installing $1"a
 
@@ -74,6 +76,7 @@ main() {
     neovim "Neovim"
     tmux_plugin_manager "Tmux Plugin Manager"
     treesitter_cli "Tree-Sitter CLI"
+    ueberzugpp "Ueberzugpp"
     discord "Discord"
     vscode "VSCode"
     printer "Epson Drivers"
